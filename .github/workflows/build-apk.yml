@@ -22,7 +22,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Proje ya kokte (settings.gradle.kts) ya da CalcVault.zip icinde olabilir.
       - name: Locate project
         run: |
           if [ -f settings.gradle.kts ]; then
@@ -47,7 +46,7 @@ jobs:
           java-version: '17'
 
       - name: Android SDK
-        uses: android-actions/setup-android@v3
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
